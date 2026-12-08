@@ -1,12 +1,22 @@
-import { HelperFunction } from "@/utils/helperFunction";
+import { useState } from "react";
 import { useCurrencyRate } from "@/hooks/useCurrencyRate";
 import { currencySymbols } from "@/lib/country_code";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpinner, faRightLeft, faCircleInfo } from "@fortawesome/free-solid-svg-icons";
 
 export default function CurrencyConverter() {
-	const { amount, handleAmountChange } = HelperFunction.handleAmountInput("");
+	const [amount, setAmount] = useState("");
+	const handleAmountChange = (inputValue: string) => {
+		const sanitized = inputValue.replace(/[^0-9.]/g, "");
+		if (sanitized.split(".").length <= 2) {
+			setAmount(sanitized);
+		}
+	};
 	const { selectCountry, setSelectCountry, result, groupedCurrencies, isLoading, isForeignToMyr, toggleDirection } = useCurrencyRate(amount);
+	const handleSwapDirection = () => {
+		setAmount("");
+		toggleDirection();
+	};
 	const activeSymbol = currencySymbols[selectCountry] || "";
 	const inputSymbol = isForeignToMyr ? activeSymbol : "RM";
     const inputLabel = isForeignToMyr ? selectCountry : "MYR";
@@ -33,7 +43,7 @@ export default function CurrencyConverter() {
 						{/* Swap Direction Button */}
 						<button
 							type="button"
-							onClick={toggleDirection}
+							onClick={handleSwapDirection}
 							className="flex items-center gap-x-1.5 px-3 py-1.5 rounded-lg bg-theme-input hover:bg-theme-muted-10 text-xs font-bold text-theme-strong transition-colors cursor-pointer border border-theme-muted"
 							title="Swap conversion direction"
 						>
