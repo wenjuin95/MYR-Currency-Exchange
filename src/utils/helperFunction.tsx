@@ -37,7 +37,6 @@ export class HelperFunction {
 				break;
 			case "5Y":
 				monthsToGoBack = 60;
-				break;
 		}
 		for (let i = 0; i < monthsToGoBack; i++) {
 			const d = new Date(currentDate.getFullYear(), currentDate.getMonth() - i, 1);

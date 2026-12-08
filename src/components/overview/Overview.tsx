@@ -39,10 +39,10 @@ export default function Overview() {
 				</div>
 
 			</div>
-								<div className="flex items-center gap-x-1 text-xs text-theme-muted">
-						<FontAwesomeIcon icon={faCircleInfo} />
-						<p>Reference rates only. Do not use for financial transactions</p>
-					</div>
+			<div className="flex items-center gap-x-1 text-xs text-theme-muted animate-fade-in animation-delay-300">
+				<FontAwesomeIcon icon={faCircleInfo} />
+				<p>Reference rates only. Do not use for financial transactions</p>
+			</div>
 
 			{/* navigate two views: all country rates vs individual currency charts */}
 			<div className="flex gap-1 bg-theme-muted-10 p-1 rounded-lg mt-3 w-fit border border-theme-muted animate-fade-in animation-delay-400">
