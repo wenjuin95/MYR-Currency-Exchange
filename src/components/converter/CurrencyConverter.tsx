@@ -2,7 +2,7 @@ import { HelperFunction } from "@/utils/helperFunction";
 import { useCurrencyRate } from "@/hooks/useCurrencyRate";
 import { currencySymbols } from "@/lib/country_code";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSpinner, faRightLeft } from "@fortawesome/free-solid-svg-icons";
+import { faSpinner, faRightLeft, faCircleInfo } from "@fortawesome/free-solid-svg-icons";
 
 export default function CurrencyConverter() {
 	const { amount, handleAmountChange } = HelperFunction.handleAmountInput("");
@@ -24,24 +24,31 @@ export default function CurrencyConverter() {
 		// Restricted total width to max-w-md on mobile, stretching to max-w-lg on laptops
 		<div className="p-5 max-w-md lg:max-w-lg ml-0 lg:ml-4 w-full transition-all animate-fade-in animation-delay-200">
 			<div className="p-5 lg:p-6 bg-theme-muted rounded-xl shadow-sm border border-white mt-6">
-				<div className="flex items-center justify-between mb-4">
-                    <h2 className="text-base lg:text-lg font-bold text-theme-strong">
-                        Currency Converter
-                    </h2>
+				<div className="mb-7">
+					<div className="flex items-center justify-between mb-4">
+						<h2 className="text-base lg:text-lg font-bold text-theme-strong">
+							Currency Converter
+						</h2>
 
-                    {/* Swap Direction Button */}
-                    <button
-                        type="button"
-                        onClick={toggleDirection}
-                        className="flex items-center gap-x-1.5 px-3 py-1.5 rounded-lg bg-theme-input hover:bg-theme-muted-10 text-xs font-bold text-theme-strong transition-colors cursor-pointer border border-theme-muted"
-                        title="Swap conversion direction"
-                    >
-                        <FontAwesomeIcon icon={faRightLeft} className="text-xs" />
-                        <span>{isForeignToMyr ? `${selectCountry} → MYR` : `MYR → ${selectCountry}`}</span>
-                    </button>
-                </div>
+						{/* Swap Direction Button */}
+						<button
+							type="button"
+							onClick={toggleDirection}
+							className="flex items-center gap-x-1.5 px-3 py-1.5 rounded-lg bg-theme-input hover:bg-theme-muted-10 text-xs font-bold text-theme-strong transition-colors cursor-pointer border border-theme-muted"
+							title="Swap conversion direction"
+						>
+							<FontAwesomeIcon icon={faRightLeft} className="text-xs" />
+							<span>{isForeignToMyr ? `${selectCountry} → MYR` : `MYR → ${selectCountry}`}</span>
+						</button>
+					</div>
 
-<div className="flex flex-col gap-y-3">
+					<div className="flex items-center gap-x-1 text-xs text-theme-muted">
+						<FontAwesomeIcon icon={faCircleInfo} />
+						<p>Reference rates only. Do not use for financial transactions</p>
+					</div>
+				</div>
+
+                <div className="flex flex-col gap-y-3">
                     {/* Dropdown Row */}
                     <div className="flex flex-col gap-y-1">
                         <label className="text-[10px] lg:text-xs font-bold text-theme-muted uppercase tracking-wide px-1">

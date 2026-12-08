@@ -61,7 +61,7 @@ export default function CurrencyChart({ historicalData }: CurrencyChartProps) {
 
 		// Extract data points (Rates) securely
 		const rates = historicalData.flatMap((monthObj) =>
-			monthObj.data.map((day: RateEntry) => (1 / day.rate).toFixed(3))
+			monthObj.data.map((day: RateEntry) => 1 / day.rate)
 		);
 
 		return {
@@ -91,6 +91,13 @@ export default function CurrencyChart({ historicalData }: CurrencyChartProps) {
 			legend: {
 				position: 'top' as const,
 			},
+			tooltip: {
+				callbacks: {
+					label: (context: any) => {
+						return `Echange Rate: ${context.parsed.y.toPrecision(6)}`; // Format tooltip label with 6 significant digits
+					}
+				},
+			},
 		},
 		scales: {
 			x: {
@@ -108,7 +115,10 @@ export default function CurrencyChart({ historicalData }: CurrencyChartProps) {
 			y: {
 				ticks: {
 					// Formats numbers to look like currency decimals
-					callback: (value: number | string) => Number(value).toFixed(3),
+					callback: (value: number | string) =>
+						Number(value).toLocaleString(undefined, {
+							maximumSignificantDigits: 6,
+						}),
 				},
 			},
 		},

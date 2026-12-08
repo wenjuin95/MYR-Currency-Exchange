@@ -5,7 +5,7 @@ import { HistoricalRateData, Timeframe, FormattedCurrency} from "@/lib/types";
 
 export function useChartData(defaultCurrency: string) {
 	const [countryCode, setCountryCode ] = useState<string>(defaultCurrency);
-	const [timeFrame, setTimeFrame] = useState<Timeframe>('7D');
+	const [timeFrame, setTimeFrame] = useState<Timeframe>('5D');
 	const [chartData, setChartData] = useState<HistoricalRateData[]>([]);
 	const [activeCurrency, setActiveCurrency] = useState<FormattedCurrency | null>(null);
 	const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -19,7 +19,7 @@ export function useChartData(defaultCurrency: string) {
 				const results = await Api.getHistoricalRates(countryCode, requiredTargets);
 				if (results) {
 					let processedResults = [...results];
-					if (timeFrame === "7D") {
+					if (timeFrame === "5D") {
 						processedResults = HelperFunction.processDataFor7D(results);
 					}
 					setChartData(processedResults);

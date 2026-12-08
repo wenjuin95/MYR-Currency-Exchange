@@ -1,47 +1,47 @@
 export interface RateEntry {
-	date: string;
-	base: string;
-	quote: string;
-	rate: number;
+  date: string;
+  base: string;
+  quote: string;
+  rate: number;
 }
 
 export interface HistoricalRateData {
-	year: number;
-	month: number;
-	data: RateEntry[];
+  year: number;
+  month: number;
+  data: RateEntry[];
 }
 
 export interface YearMonthPair {
-	year: number;
-	month: number;
+  year: number;
+  month: number;
 }
 
 export interface CurrencyChartProps {
-	historicalData: HistoricalRateData[];
+  historicalData: HistoricalRateData[];
 }
 
 export interface CurrencyWidgetProps {
-	defaultCurrency: string;
+  defaultCurrency: string;
 }
 
-export type Timeframe = "7D" | "1M" | "5M" | "1Y";
-export type ViewType = "rates" | "charts"
+export type Timeframe = "5D" | "1M" | "6M" | "1Y" | "5Y";
+export type ViewType = "rates" | "charts";
 
 export interface FormattedCurrency {
-	country: string;
-	code: string;
-	rate: number;
-	unit: number;
+  country: string;
+  code: string;
+  rate: number;
+  unit: number;
 }
 
 export type VercelRequest = {
-	method?: string;
-	url?: string;
-	headers: Record<string, string | string[] | undefined>;
+  method?: string;
+  url?: string;
+  headers: Record<string, string | string[] | undefined>;
 };
 
 export type VercelResponse = {
-	status: (code: number) => VercelResponse;
-	setHeader: (name: string, value: string) => VercelResponse;
-	json: (body: unknown) => void;
+  status: (code: number) => VercelResponse;
+  setHeader: (name: string, value: string) => VercelResponse;
+  json: (body: unknown) => void;
 };

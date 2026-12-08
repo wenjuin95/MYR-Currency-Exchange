@@ -36,12 +36,12 @@ export default function SelectionChart({ defaultCurrency = "USD" }: CurrencyWidg
 			{/* Selection Buttons */}
 			<div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
 				{/* Timeframe */}
-				<div className="flex gap-1 bg-theme-muted  p-1 rounded-lg w-full sm:w-auto overflow-x-auto">
-					{(["7D", "1M", "5M", "1Y"] as Timeframe[]).map((range) => (
+				<div className="flex gap-1 bg-theme-muted p-1 rounded-lg w-full sm:w-auto overflow-x-auto">
+					{(["5D", "1M", "6M", "1Y", "5Y"] as Timeframe[]).map((range) => (
 						<button
 							key={range}
 							onClick={() => setTimeFrame(range)}
-							className={`flex-1 sm:flex-none text-center px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
+							className={`flex-1 sm:flex-none text-center px-3 py-1.5 text-xs font-semibold rounded-md transition-all whitespace-nowrap ${
 								timeFrame === range
 									? "bg-theme-strong text-white shadow-sm"
 									: "text-theme-muted hover:text-theme-strong"

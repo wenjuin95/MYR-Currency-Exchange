@@ -3,6 +3,8 @@ import CurrencyRate from "@/components/overview/CurrencyRate"
 import SelectionChart from "@/components/overview/SelectionChart"
 import { HelperFunction } from "@/utils/helperFunction";
 import { ViewType } from "@/lib/types"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCircleInfo } from "@fortawesome/free-solid-svg-icons";
 
 export default function Overview() {
 	const [activeView, setActiveView] = useState<ViewType>("rates")
@@ -35,7 +37,12 @@ export default function Overview() {
 						<p className="font-semibold text-sm">Loading...</p>
 					)}
 				</div>
+
 			</div>
+								<div className="flex items-center gap-x-1 text-xs text-theme-muted">
+						<FontAwesomeIcon icon={faCircleInfo} />
+						<p>Reference rates only. Do not use for financial transactions</p>
+					</div>
 
 			{/* navigate two views: all country rates vs individual currency charts */}
 			<div className="flex gap-1 bg-theme-muted-10 p-1 rounded-lg mt-3 w-fit border border-theme-muted animate-fade-in animation-delay-400">
