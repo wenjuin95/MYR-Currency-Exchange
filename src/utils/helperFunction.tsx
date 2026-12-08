@@ -23,17 +23,20 @@ export class HelperFunction {
 		const currentDate = new Date();
 		let monthsToGoBack = 1;
 		switch (range) {
-			case "7D":
+			case "5D":
 				monthsToGoBack = 2;
 				break;
 			case "1M":
 				monthsToGoBack = 2;
 				break;
-			case "5M":
-				monthsToGoBack = 5;
+			case "6M":
+				monthsToGoBack = 6;
 				break;
 			case "1Y":
 				monthsToGoBack = 12;
+				break;
+			case "5Y":
+				monthsToGoBack = 60;
 				break;
 		}
 		for (let i = 0; i < monthsToGoBack; i++) {
